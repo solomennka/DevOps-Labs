@@ -82,3 +82,4 @@ bash check.sh
 
 - [Лабораторная работа №0. Собственный сервис](reports/lab0/report_0.md)
 - [Лабораторная работа №1. Настройка nginx](reports/lab1/report_1.md)
+- [Лабораторная работа №2. Docker](reports/lab2/report_2.md)
