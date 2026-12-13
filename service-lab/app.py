@@ -17,7 +17,7 @@ DB_CONFIG = {
     "dbname": os.getenv("DB_NAME", "notesdb"),
     "user": os.getenv("DB_USER", "appuser"),
     "password": os.getenv("DB_PASSWORD", "dev_password_123"),
-    "connect_timeout": 3,
+    "connect_timeout": 4,
 }
 
 
