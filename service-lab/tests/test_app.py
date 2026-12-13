@@ -19,4 +19,6 @@ def test_blank_note_is_rejected():
 
 
 def test_bad_pipeline_demo_fails_intentionally():
-    assert 1 == 2
+    actual = len("a")
+    expected = len("bb")
+    assert actual == expected
