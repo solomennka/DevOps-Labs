@@ -39,11 +39,11 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=2)"]
-      interval: 10s
-      timeout: 3s
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=10)"]
+      interval: 30s
+      timeout: 15s
       retries: 3
-      start_period: 15s
+      start_period: 20s
     networks:
       - frontend_net
       - backend_net
@@ -51,7 +51,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "0.1"
+          cpus: "0.5"
           memory: 256M
 
   db:
