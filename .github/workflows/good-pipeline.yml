@@ -46,7 +46,7 @@ jobs:
         run: ruff check app.py tests
 
       - name: Test
-        run: pytest -q tests
+        run: python -m pytest -q tests
 
   build_scan_push_deploy:
     name: Build, scan, publish and deploy
