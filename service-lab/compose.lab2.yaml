@@ -41,9 +41,9 @@ services:
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=2)"]
       interval: 10s
-      timeout: 3s
+      timeout: 10s
       retries: 3
-      start_period: 15s
+      start_period: 30s
     networks:
       - frontend_net
       - backend_net
