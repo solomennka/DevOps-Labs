@@ -16,3 +16,8 @@ def test_blank_note_is_rejected():
     response = client.post("/api/notes", json={"text": "   "})
 
     assert response.status_code == 400
+
+
+def test_good_pipeline_demo_fails():
+    assert len("a") == len("bb")
+    
