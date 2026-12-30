@@ -1,0 +1,62 @@
+name: Bad CI-CD Demo
+
+on:
+  push:
+    branches:
+      - lab-3-bad-demo
+    paths:
+      - "service-lab/**"
+      - ".github/workflows/bad-pipeline.yml"
+
+permissions: write-all
+
+jobs:
+  demo:
+    name: Deliberately weak pipeline
+    runs-on: ubuntu-latest
+
+    env:
+      LAB3_IMAGE: lab3-bad:latest
+      LAB3_DB_PASSWORD: ${{ secrets.LAB3_DB_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python without exact patch version
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install unpinned dependencies without cache
+        run: python -m pip install -r service-lab/requirements.txt pytest ruff
+
+      - name: Build image before quality checks
+        run: docker build -f service-lab/Dockerfile.bad -t "$LAB3_IMAGE" service-lab
+
+      - name: Lint
+        working-directory: service-lab
+        run: ruff check app.py tests
+
+      - name: Tests
+        working-directory: service-lab
+        run: pytest -q tests
+
+      - name: Deploy
+        run: |
+          if [ -z "$LAB3_DB_PASSWORD" ]; then
+            echo "LAB3_DB_PASSWORD secret is missing."
+            exit 1
+          fi
+
+          docker compose -f service-lab/compose.lab3-ci.yaml up -d --wait --wait-timeout 180
+
+      - name: Check live service
+        run: curl --fail --silent --show-error http://127.0.0.1:5000/api/health
+
+      - name: Cleanup
+        if: always()
+        run: |
+          if [ -n "$LAB3_DB_PASSWORD" ]; then
+            docker compose -f service-lab/compose.lab3-ci.yaml down
+          fi
